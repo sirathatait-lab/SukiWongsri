@@ -58,6 +58,13 @@
             color: #ffffff;
             border-color: #991B1B;
         }
+        @keyframes logoPop {
+            0% { transform: scale(0.82); opacity: 0.35; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .logo-pop {
+            animation: logoPop 0.25s ease-out;
+        }
         ::-webkit-scrollbar {
             width: 8px;
         }
@@ -72,13 +79,14 @@
 </head>
 <body class="bg-brand-cream text-brand-dark antialiased">
 
-<!-- Loading Overlay Screen (แสดงตอนเปิดเว็บและตอนกดเปลี่ยนหน้า) -->
+    <!-- Loading Overlay Screen (แสดงตอนเปิดเว็บและตอนกดเปลี่ยนหน้า) -->
     <div id="loading-overlay" class="fixed inset-0 z-[100] bg-brand-cream/95 backdrop-blur-sm flex flex-col items-center justify-center transition-opacity duration-300 opacity-100 pointer-events-auto">
         <div class="relative flex items-center justify-center mb-4">
-            <div class="w-20 h-20 border-4 border-brand-red/20 border-t-brand-red rounded-full animate-spin"></div>
-            <div id="loading-logo-wrapper" class="absolute w-14 h-14 rounded-full bg-brand-red flex items-center justify-center text-white text-xl font-bold font-prompt shadow-md overflow-hidden">
-                <img id="loading-logo-img" src="" alt="assets/images/Sticker_SukiWongSri_3x3cm_Final.png" class="hidden w-full h-full object-cover">
-                <span id="loading-logo-text">assets/images/Sticker_SukiWongSri_3x3cm_Final.png</span>
+            <div class="w-24 h-24 border-4 border-brand-red/20 border-t-brand-red rounded-full animate-spin"></div>
+            <!-- กรอบโลโก้หน้าโหลด (รองรับทั้งรูปภาพและตัวอักษร) -->
+            <div id="loading-logo-frame" class="absolute w-16 h-16 rounded-full bg-brand-red flex items-center justify-center text-white text-2xl font-bold font-prompt shadow-md overflow-hidden border-2 border-white">
+                <img id="loading-logo-img" src="" alt="โลโก้กำลังโหลด" class="hidden w-full h-full object-cover">
+                <span id="loading-logo-text" class="leading-none">ส</span>
             </div>
         </div>
         <p id="loading-text" class="font-prompt text-brand-dark text-lg font-semibold tracking-wide animate-pulse">
@@ -90,7 +98,7 @@
     <!-- Header / Navbar -->
     <header class="sticky top-0 z-50 bg-brand-cream/95 backdrop-blur-md border-b border-brand-border transition-all">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <a href="#hero" data-page-name="หน้าแรก" class="nav-link flex items-center gap-3">
+            <a href="#hero" data-page-name="หน้าแรก" data-loading-logo="ส" class="nav-link flex items-center gap-3">
                 <div class="w-12 h-12 rounded-full bg-brand-red flex items-center justify-center text-white text-xl font-bold font-prompt shadow-md">
                     ส
                 </div>
@@ -102,11 +110,11 @@
 
             <!-- Desktop Navigation -->
             <nav class="hidden md:flex items-center gap-8 font-medium">
-                <a href="#hero" data-page-name="หน้าแรก" class="nav-link nav-item text-brand-red font-semibold transition-colors">หน้าแรก</a>
-                <a href="#highlights" data-page-name="จุดเด่นร้าน" class="nav-link nav-item text-brand-dark hover:text-brand-red transition-colors">จุดเด่นร้าน</a>
-                <a href="#menu" data-page-name="เมนูแนะนำ" class="nav-link nav-item text-brand-dark hover:text-brand-red transition-colors">เมนูแนะนำ</a>
-                <a href="#about" data-page-name="เกี่ยวกับเรา" class="nav-link nav-item text-brand-dark hover:text-brand-red transition-colors">เกี่ยวกับเรา</a>
-                <a href="#contact" data-page-name="ติดต่อ/พิกัดร้าน" class="nav-link nav-item text-brand-dark hover:text-brand-red transition-colors">ติดต่อ/พิกัดร้าน</a>
+                <a href="#hero" data-page-name="หน้าแรก" data-loading-logo="ส" class="nav-link nav-item text-brand-red font-semibold transition-colors">หน้าแรก</a>
+                <a href="#highlights" data-page-name="จุดเด่นร้าน" data-loading-logo="🔥" class="nav-link nav-item text-brand-dark hover:text-brand-red transition-colors">จุดเด่นร้าน</a>
+                <a href="#menu" data-page-name="เมนูแนะนำ" data-loading-logo="🍲" class="nav-link nav-item text-brand-dark hover:text-brand-red transition-colors">เมนูแนะนำ</a>
+                <a href="#about" data-page-name="เกี่ยวกับเรา" data-loading-logo="https://i.postimg.cc/rz6T47TF/file-000000008c808211b2c02dab21ef8bc1.png" class="nav-link nav-item text-brand-dark hover:text-brand-red transition-colors">เกี่ยวกับเรา</a>
+                <a href="#contact" data-page-name="ติดต่อ/พิกัดร้าน" data-loading-logo="📍" class="nav-link nav-item text-brand-dark hover:text-brand-red transition-colors">ติดต่อ/พิกัดร้าน</a>
             </nav>
 
             <!-- Desktop Call CTA -->
@@ -125,11 +133,11 @@
 
         <!-- Mobile Nav Menu -->
         <div id="mobile-menu" class="hidden md:hidden bg-brand-cream border-b border-brand-border px-4 pt-2 pb-6 space-y-3 shadow-lg">
-            <a href="#hero" data-page-name="หน้าแรก" class="nav-link nav-item mobile-link block py-2 border-b border-brand-border/50 text-brand-red font-semibold">หน้าแรก</a>
-            <a href="#highlights" data-page-name="จุดเด่นร้าน" class="nav-link nav-item mobile-link block py-2 border-b border-brand-border/50 font-medium">จุดเด่นร้าน</a>
-            <a href="#menu" data-page-name="เมนูแนะนำ" class="nav-link nav-item mobile-link block py-2 border-b border-brand-border/50 font-medium">เมนูแนะนำ</a>
-            <a href="#about" data-page-name="เกี่ยวกับเรา" class="nav-link nav-item mobile-link block py-2 border-b border-brand-border/50 font-medium">เกี่ยวกับเรา</a>
-            <a href="#contact" data-page-name="ติดต่อ/พิกัดร้าน" class="nav-link nav-item mobile-link block py-2 font-medium">ติดต่อ/พิกัดร้าน</a>
+            <a href="#hero" data-page-name="หน้าแรก" data-loading-logo="ส" class="nav-link nav-item mobile-link block py-2 border-b border-brand-border/50 text-brand-red font-semibold">หน้าแรก</a>
+            <a href="#highlights" data-page-name="จุดเด่นร้าน" data-loading-logo="🔥" class="nav-link nav-item mobile-link block py-2 border-b border-brand-border/50 font-medium">จุดเด่นร้าน</a>
+            <a href="#menu" data-page-name="เมนูแนะนำ" data-loading-logo="🍲" class="nav-link nav-item mobile-link block py-2 border-b border-brand-border/50 font-medium">เมนูแนะนำ</a>
+            <a href="#about" data-page-name="เกี่ยวกับเรา" data-loading-logo="https://i.postimg.cc/rz6T47TF/file-000000008c808211b2c02dab21ef8bc1.png" class="nav-link nav-item mobile-link block py-2 border-b border-brand-border/50 font-medium">เกี่ยวกับเรา</a>
+            <a href="#contact" data-page-name="ติดต่อ/พิกัดร้าน" data-loading-logo="📍" class="nav-link nav-item mobile-link block py-2 font-medium">ติดต่อ/พิกัดร้าน</a>
             <a href="tel:0942519483" class="mt-4 w-full bg-brand-red hover:bg-brand-redhover text-white py-3 rounded-xl font-prompt font-medium flex items-center justify-center gap-2">
                 <i class="fa-solid fa-phone"></i> โทรสั่งอาหาร 094-251-9483
             </a>
@@ -155,10 +163,10 @@
                 เสิร์ฟความสดใหม่ด้วยวัตถุดิบคุณภาพ คัดสรรอย่างดี พร้อมน้ำจิ้มสุกี้รสเด็ดเข้มข้น หอมกลิ่นเต้าหู้ยี้และพริกกระเทียมสด
             </p>
             <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <a href="#menu" data-page-name="เมนูแนะนำ" class="nav-link w-full sm:w-auto bg-brand-red hover:bg-brand-redhover text-white px-8 py-3.5 rounded-full font-prompt font-semibold text-lg transition-all shadow-lg text-center">
+                <a href="#menu" data-page-name="เมนูแนะนำ" data-loading-logo="🍲" class="nav-link w-full sm:w-auto bg-brand-red hover:bg-brand-redhover text-white px-8 py-3.5 rounded-full font-prompt font-semibold text-lg transition-all shadow-lg text-center">
                     ดูเมนูอาหาร
                 </a>
-                <a href="#contact" data-page-name="ติดต่อ/พิกัดร้าน" class="nav-link w-full sm:w-auto bg-white/10 hover:bg-white/20 text-white border border-white/30 px-8 py-3.5 rounded-full font-prompt font-semibold text-lg transition-all text-center backdrop-blur-sm">
+                <a href="#contact" data-page-name="ติดต่อ/พิกัดร้าน" data-loading-logo="📍" class="nav-link w-full sm:w-auto bg-white/10 hover:bg-white/20 text-white border border-white/30 px-8 py-3.5 rounded-full font-prompt font-semibold text-lg transition-all text-center backdrop-blur-sm">
                     เส้นทางมายังร้าน & เดลิเวรี่
                 </a>
             </div>
@@ -356,7 +364,6 @@
                 <a href="https://www.wongnai.com/businesses?q=%E0%B8%AA%E0%B8%B8%E0%B8%81%E0%B8%B5%E0%B9%89%E0%B8%A7%E0%B8%87%E0%B8%A9%E0%B9%8C%E0%B8%A8%E0%B8%A3%E0%B8%B5"
                    target="_blank" rel="noopener noreferrer"
                    class="group flex items-center gap-4 p-4 rounded-2xl border-2 border-[#06C755]/25 bg-[#06C755]/[0.04] hover:bg-[#06C755] hover:border-[#06C755] transition-all duration-200 shadow-xs">
-                    <!-- LINE MAN Official-Style Logo Icon -->
                     <div class="w-14 h-14 rounded-2xl bg-[#06C755] group-hover:bg-white flex items-center justify-center shrink-0 shadow-sm transition-colors">
                         <svg class="w-9 h-9 text-white group-hover:text-[#06C755] transition-colors" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                             <path d="M24 7C13.506 7 5 13.732 5 22.036c0 7.434 6.774 13.662 15.925 14.847.62.134 1.464.41 1.678.942.192.482.126 1.237.062 1.724l-.271 1.628c-.083.482-.384 1.886 1.652 1.028 2.036-.857 10.985-6.469 14.987-11.076C41.797 28.085 43 25.217 43 22.036 43 13.732 34.494 7 24 7Z" fill="currentColor"/>
@@ -374,7 +381,6 @@
                 <a href="https://food.grab.com/th/th/restaurants?search=%E0%B8%AA%E0%B8%B8%E0%B8%81%E0%B8%B5%E0%B9%89%E0%B8%A7%E0%B8%87%E0%B8%A9%E0%B9%8C%E0%B8%A8%E0%B8%A3%E0%B8%B5"
                    target="_blank" rel="noopener noreferrer"
                    class="group flex items-center gap-4 p-4 rounded-2xl border-2 border-[#00B14F]/25 bg-[#00B14F]/[0.04] hover:bg-[#00B14F] hover:border-[#00B14F] transition-all duration-200 shadow-xs">
-                    <!-- GrabFood Official-Style Logo Icon -->
                     <div class="w-14 h-14 rounded-2xl bg-[#00B14F] group-hover:bg-white flex items-center justify-center shrink-0 shadow-sm transition-colors">
                         <svg class="w-9 h-9 text-white group-hover:text-[#00B14F] transition-colors" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                             <path d="M35.5 22.5H24.5V27.5H30.8C29.9 30.8 27.2 33 23.8 33C19.2 33 15.8 29.3 15.8 24.5C15.8 19.7 19.2 16 23.8 16C26.3 16 28.4 17 29.9 18.6L33.6 14.9C31.1 12.4 27.7 10.8 23.8 10.8C16.2 10.8 10.2 16.9 10.2 24.5C10.2 32.1 16.2 38.2 23.8 38.2C31.4 38.2 36.6 32.8 36.6 25.1C36.6 24.1 36.4 23.2 35.5 22.5Z" fill="currentColor"/>
@@ -391,11 +397,9 @@
                 <a href="https://shopeefood.co.th/"
                    target="_blank" rel="noopener noreferrer"
                    class="group flex items-center gap-4 p-4 rounded-2xl border-2 border-[#EE4D2D]/25 bg-[#EE4D2D]/[0.04] hover:bg-[#EE4D2D] hover:border-[#EE4D2D] transition-all duration-200 shadow-xs">
-                    <!-- ShopeeFood Official-Style Logo Icon -->
                     <div class="w-14 h-14 rounded-2xl bg-[#EE4D2D] group-hover:bg-white flex items-center justify-center shrink-0 shadow-sm transition-colors">
                         <svg class="w-9 h-9 text-white group-hover:text-[#EE4D2D] transition-colors" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                             <path d="M18 16V14C18 10.686 20.686 8 24 8C27.314 8 30 10.686 30 14V16H36.5C37.6 16 38.5 16.9 38.4 18L36.8 37.5C36.6 39.5 35 41 33 41H15C13 41 11.4 39.5 11.2 37.5L9.6 18C9.5 16.9 10.4 16 11.5 16H18ZM20.5 16H27.5V14C27.5 12.067 25.933 10.5 24 10.5C22.067 10.5 20.5 12.067 20.5 14V16Z" fill="currentColor"/>
-                            <!-- Fork & Spoon cutout inside bag -->
                             <path d="M20 22V27.5C20 28.6 20.9 29.5 22 29.5V35H23.5V29.5C24.6 29.5 25.5 28.6 25.5 27.5V22H24.2V26.2H23.3V22H22.2V26.2H21.3V22H20ZM28.5 22C27.1 22 26 23.6 26 25.5C26 27.1 26.8 28.4 27.8 28.8V35H29.3V28.8C30.3 28.4 31 27.1 31 25.5C31 23.6 29.9 22 28.5 22Z" fill="#EE4D2D" class="group-hover:fill-white transition-colors"/>
                         </svg>
                     </div>
@@ -409,10 +413,8 @@
                 <a href="https://robinhood.in.th/"
                    target="_blank" rel="noopener noreferrer"
                    class="group flex items-center gap-4 p-4 rounded-2xl border-2 border-[#6B21A8]/25 bg-[#6B21A8]/[0.04] hover:bg-[#6B21A8] hover:border-[#6B21A8] transition-all duration-200 shadow-xs">
-                    <!-- Robinhood Official-Style Logo Icon -->
                     <div class="w-14 h-14 rounded-2xl bg-[#6B21A8] group-hover:bg-white flex items-center justify-center shrink-0 shadow-sm transition-colors">
                         <svg class="w-9 h-9 text-white group-hover:text-[#6B21A8] transition-colors" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                            <!-- Stylized Robinhood Hood + R emblem -->
                             <path d="M13 36V14C13 11.8 14.8 10 17 10H26.5C32.3 10 36.5 13.8 36.5 19.2C36.5 23.4 33.9 26.7 29.9 27.9L36.5 36H30.2L24.4 28.5H18.5V36H13ZM18.5 23.8H26C29.1 23.8 31 22 31 19.2C31 16.4 29.1 14.7 26 14.7H18.5V23.8Z" fill="currentColor"/>
                             <path d="M29 8.5C32.5 8.2 35.8 9.8 37.5 12.5C34.5 12.2 31.5 10.8 29 8.5Z" fill="#EC4899"/>
                         </svg>
@@ -460,7 +462,7 @@
                     <a href="https://robinhood.in.th/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-[#6B21A8]/30 text-[#C084FC] hover:bg-[#6B21A8] hover:text-white text-xs font-prompt font-medium transition-all">
                         Robinhood
                     </a>
-                    <a href="#contact" data-page-name="ติดต่อ/พิกัดร้าน" class="nav-link w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-gray-300 hover:bg-brand-red hover:text-white transition-all" aria-label="พิกัดร้าน" title="พิกัดร้าน">
+                    <a href="#contact" data-page-name="ติดต่อ/พิกัดร้าน" data-loading-logo="📍" class="nav-link w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-gray-300 hover:bg-brand-red hover:text-white transition-all" aria-label="พิกัดร้าน" title="พิกัดร้าน">
                         <i class="fa-solid fa-location-dot"></i>
                     </a>
                 </div>
@@ -475,6 +477,13 @@
     <!-- JavaScript Scripts -->
     <script>
         const FALLBACK_IMG = 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=80';
+
+        // ตั้งค่ารายการโลโก้สำหรับสลับตอนกำลังโหลด (แก้ URL รูปภาพหรือตัวอักษรได้ตามต้องการ)
+        const LOADING_LOGO_LIST = [
+            { type: 'text', value: 'ส' },
+            { type: 'text', value: '🍲' },
+            { type: 'image', value: 'https://i.postimg.cc/rz6T47TF/file-000000008c808211b2c02dab21ef8bc1.png' }
+        ];
 
         // ข้อมูลรายการอาหารทั้ง 8 หมวดหมู่หลัก
         const MENU_CATEGORIES = [
@@ -934,7 +943,6 @@
             if (!container) return;
 
             container.innerHTML = MENU_CATEGORIES.map(category => {
-                // แถบแสดงระดับความเผ็ด 4 ระดับ (แสดงเฉพาะหมวดกะเพรา และไม่ต้องให้กด)
                 const spicinessHtml = category.showSpicinessBanner ? `
                     <div class="mb-8 bg-brand-lightred/60 border border-brand-red/20 rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 select-none pointer-events-none">
                         <div class="flex items-center gap-3">
@@ -986,7 +994,6 @@
                         </div>
                     ` : '';
 
-                    // การ์ดหมวดสุกี้ (มีปุ่มสลับ แห้ง / น้ำ พร้อมเปลี่ยนรูปภาพ + เพิ่มท็อปปิ้ง)
                     if (category.isSuki) {
                         const initialBadge = item.badge ? `${item.badge} • แบบแห้ง` : 'แบบแห้ง';
                         const badgeClass = item.badge
@@ -1027,7 +1034,6 @@
                                     </div>
 
                                     <div class="space-y-3">
-                                        <!-- ปุ่มสลับ สุกี้แห้ง / สุกี้น้ำ -->
                                         <div class="pt-3 border-t border-brand-border/60">
                                             <span class="block text-xs font-prompt font-semibold text-brand-muted mb-2">เลือกรูปแบบสุกี้:</span>
                                             <div class="grid grid-cols-2 gap-1.5 bg-brand-warmbg p-1 rounded-xl border border-brand-border">
@@ -1040,7 +1046,6 @@
                                             </div>
                                         </div>
 
-                                        <!-- ปุ่มเพิ่มท็อปปิ้ง -->
                                         ${toppingsHtml}
                                     </div>
                                 </div>
@@ -1048,7 +1053,6 @@
                         `;
                     }
 
-                    // การ์ดหมวดหมู่อื่นๆ (มีปุ่มเพิ่มท็อปปิ้ง + คำนวณราคาเรียลไทม์)
                     const badgeHtml = item.badge ? `
                         <span class="absolute top-3 left-3 bg-brand-gold text-white text-xs font-prompt px-3 py-1 rounded-full font-semibold shadow">
                             ${item.badge}
@@ -1117,24 +1121,111 @@
         renderMenus();
 
         const loadingOverlay = document.getElementById('loading-overlay');
+        const loadingLogoFrame = document.getElementById('loading-logo-frame');
+        const loadingLogoImg = document.getElementById('loading-logo-img');
+        const loadingLogoText = document.getElementById('loading-logo-text');
         const loadingText = document.getElementById('loading-text');
         const mobileMenuBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
-        let loadingTimer = null;
 
-        function showLoadingOverlay(message = 'กำลังโหลดข้อมูล...') {
+        let loadingTimer = null;
+        let logoCycleTimer = null;
+        let logoCycleIndex = 0;
+
+        function isImageSource(value) {
+            return typeof value === 'string' && (
+                /^https?:\/\//i.test(value) ||
+                /^data:image\//i.test(value) ||
+                /\.(png|jpe?g|webp|gif|svg)(\?.*)?$/i.test(value)
+            );
+        }
+
+        // ฟังก์ชันเปลี่ยนโลโก้บนหน้าโหลด (รองรับ URL รูปภาพ และตัวอักษร/อีโมจิ)
+        function setLoadingLogo(source, forcedType = null) {
+            if (!loadingLogoImg || !loadingLogoText) return;
+
+            const type = forcedType || (isImageSource(source) ? 'image' : 'text');
+
+            if (loadingLogoFrame) {
+                loadingLogoFrame.classList.remove('logo-pop');
+                void loadingLogoFrame.offsetWidth;
+                loadingLogoFrame.classList.add('logo-pop');
+            }
+
+            if (type === 'image' && source) {
+                loadingLogoImg.onerror = () => {
+                    loadingLogoImg.classList.add('hidden');
+                    loadingLogoText.textContent = 'ส';
+                    loadingLogoText.classList.remove('hidden');
+                };
+                loadingLogoImg.onload = () => {
+                    loadingLogoText.classList.add('hidden');
+                    loadingLogoImg.classList.remove('hidden');
+                };
+                loadingLogoImg.src = source;
+                loadingLogoText.classList.add('hidden');
+                loadingLogoImg.classList.remove('hidden');
+            } else {
+                loadingLogoImg.removeAttribute('src');
+                loadingLogoImg.classList.add('hidden');
+                loadingLogoText.textContent = source || 'ส';
+                loadingLogoText.classList.remove('hidden');
+            }
+        }
+
+        function stopLogoCycle() {
+            if (logoCycleTimer) {
+                clearInterval(logoCycleTimer);
+                logoCycleTimer = null;
+            }
+        }
+
+        // หากกำหนดโลโก้เฉพาะหน้าไว้ จะใช้โลโก้นั้น; หากไม่กำหนด จะสลับโลโก้จาก LOADING_LOGO_LIST อัตโนมัติ
+        function startLogoCycle(customLogo = null) {
+            stopLogoCycle();
+
+            if (customLogo) {
+                setLoadingLogo(customLogo);
+                return;
+            }
+
+            if (!Array.isArray(LOADING_LOGO_LIST) || LOADING_LOGO_LIST.length === 0) {
+                setLoadingLogo('ส', 'text');
+                return;
+            }
+
+            const firstItem = LOADING_LOGO_LIST[logoCycleIndex % LOADING_LOGO_LIST.length];
+            setLoadingLogo(firstItem.value, firstItem.type);
+
+            if (LOADING_LOGO_LIST.length > 1) {
+                logoCycleTimer = setInterval(() => {
+                    logoCycleIndex = (logoCycleIndex + 1) % LOADING_LOGO_LIST.length;
+                    const nextItem = LOADING_LOGO_LIST[logoCycleIndex];
+                    setLoadingLogo(nextItem.value, nextItem.type);
+                }, 450);
+            }
+        }
+
+        function showLoadingOverlay(message = 'กำลังโหลดข้อมูล...', customLogo = null) {
             if (!loadingOverlay) return;
             if (loadingTimer) clearTimeout(loadingTimer);
             if (loadingText) loadingText.textContent = message;
+
+            startLogoCycle(customLogo);
+
             loadingOverlay.classList.remove('opacity-0', 'pointer-events-none');
             loadingOverlay.classList.add('opacity-100', 'pointer-events-auto');
         }
 
         function hideLoadingOverlay() {
+            stopLogoCycle();
             if (!loadingOverlay) return;
             loadingOverlay.classList.remove('opacity-100', 'pointer-events-auto');
             loadingOverlay.classList.add('opacity-0', 'pointer-events-none');
         }
+
+        // แสดงโลโก้เริ่มต้นตอนเปิดเว็บ แล้วซ่อนเมื่อพร้อม
+        setLoadingLogo('ส', 'text');
 
         document.addEventListener('DOMContentLoaded', () => {
             setTimeout(hideLoadingOverlay, 250);
@@ -1160,7 +1251,7 @@
             });
         }
 
-        // แสดงหน้าโหลดทุกครั้งที่กดเปลี่ยนหน้า (หน้าแรก, จุดเด่นร้าน, เมนูแนะนำ, เกี่ยวกับเรา, ติดต่อ/พิกัดร้าน)
+        // แสดงหน้าโหลดและเปลี่ยนโลโก้ทุกครั้งที่กดเปลี่ยนหน้า
         const navLinks = document.querySelectorAll('.nav-link');
         navLinks.forEach(link => {
             link.addEventListener('click', (e) => {
@@ -1173,12 +1264,13 @@
                         setActiveNavItem(targetId);
 
                         const pageName = link.getAttribute('data-page-name') || link.textContent.trim();
-                        showLoadingOverlay(`กำลังเปิดหน้า "${pageName}"...`);
+                        const customLogo = link.getAttribute('data-loading-logo');
+                        showLoadingOverlay(`กำลังเปิดหน้า "${pageName}"...`, customLogo);
 
                         loadingTimer = setTimeout(() => {
                             targetElement.scrollIntoView({ behavior: 'auto', block: 'start' });
-                            setTimeout(hideLoadingOverlay, 180);
-                        }, 320);
+                            setTimeout(hideLoadingOverlay, 220);
+                        }, 480);
                     }
                 }
             });
@@ -1205,7 +1297,7 @@
             });
         }
 
-        // สลับ สุกี้แห้ง <-> สุกี้น้ำ ในแต่ละรายการ (เปลี่ยนรูป ชื่อ และคำอธิบาย โดยอยู่ที่หน้าจอเดิม)
+        // สลับ สุกี้แห้ง <-> สุกี้น้ำ ในแต่ละรายการ
         function toggleSukiType(btnElement, type) {
             const card = btnElement.closest('.menu-card');
             if (!card) return;
@@ -1278,7 +1370,6 @@
                 btnElement.textContent = `+ ${toppingName} (฿${extraPrice})`;
             }
 
-            // คำนวณราคารวมทั้งหมดของการ์ดนั้นแบบเรียลไทม์
             const basePrice = parseInt(card.dataset.basePrice, 10) || 0;
             const selectedBtns = card.querySelectorAll('.topping-btn.selected');
             let totalExtra = 0;
