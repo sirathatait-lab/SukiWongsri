@@ -72,12 +72,13 @@
 </head>
 <body class="bg-brand-cream text-brand-dark antialiased">
 
-    <!-- Loading Overlay Screen (แสดงตอนเปิดเว็บและตอนกดเปลี่ยนหน้า) -->
+<!-- Loading Overlay Screen (แสดงตอนเปิดเว็บและตอนกดเปลี่ยนหน้า) -->
     <div id="loading-overlay" class="fixed inset-0 z-[100] bg-brand-cream/95 backdrop-blur-sm flex flex-col items-center justify-center transition-opacity duration-300 opacity-100 pointer-events-auto">
         <div class="relative flex items-center justify-center mb-4">
             <div class="w-20 h-20 border-4 border-brand-red/20 border-t-brand-red rounded-full animate-spin"></div>
-            <div class="absolute w-12 h-12 rounded-full bg-brand-red flex items-center justify-center text-white text-xl font-bold font-prompt shadow-md">
-                ส
+            <div id="loading-logo-wrapper" class="absolute w-14 h-14 rounded-full bg-brand-red flex items-center justify-center text-white text-xl font-bold font-prompt shadow-md overflow-hidden">
+                <img id="loading-logo-img" src="" alt="assets/images/Sticker_SukiWongSri_3x3cm_Final.png" class="hidden w-full h-full object-cover">
+                <span id="loading-logo-text">assets/images/Sticker_SukiWongSri_3x3cm_Final.png</span>
             </div>
         </div>
         <p id="loading-text" class="font-prompt text-brand-dark text-lg font-semibold tracking-wide animate-pulse">
