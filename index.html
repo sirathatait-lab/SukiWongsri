@@ -82,11 +82,11 @@
     <!-- Loading Overlay Screen (แสดงตอนเปิดเว็บและตอนกดเปลี่ยนหน้า) -->
     <div id="loading-overlay" class="fixed inset-0 z-[100] bg-brand-cream/95 backdrop-blur-sm flex flex-col items-center justify-center transition-opacity duration-300 opacity-100 pointer-events-auto">
         <div class="relative flex items-center justify-center mb-4">
-            <div class="w-24 h-24 border-4 border-brand-red/20 border-t-brand-red rounded-full animate-spin"></div>
-            <!-- กรอบโลโก้หน้าโหลด (รองรับทั้งรูปภาพและตัวอักษร) -->
-            <div id="loading-logo-frame" class="absolute w-16 h-16 rounded-full bg-brand-red flex items-center justify-center text-white text-2xl font-bold font-prompt shadow-md overflow-hidden border-2 border-white">
-                <img id="loading-logo-img" src="" alt="โลโก้กำลังโหลด" class="hidden w-full h-full object-cover">
-                <span id="loading-logo-text" class="leading-none">ส</span>
+            <div class="w-28 h-28 border-4 border-brand-red/20 border-t-brand-red rounded-full animate-spin"></div>
+            <!-- ตัวภาพโลโก้หน้าโหลด (ไม่มีขอบวงกลมครอบ) -->
+            <div id="loading-logo-frame" class="absolute w-20 h-20 flex items-center justify-center text-white text-2xl font-bold font-prompt">
+                <img id="loading-logo-img" src="" alt="โลโก้กำลังโหลด" class="hidden w-full h-full object-contain drop-shadow-md">
+                <span id="loading-logo-text" class="leading-none text-brand-red">ส</span>
             </div>
         </div>
         <p id="loading-text" class="font-prompt text-brand-dark text-lg font-semibold tracking-wide animate-pulse">
@@ -344,7 +344,7 @@
                 <h3 class="text-lg font-bold font-prompt text-brand-dark mb-2">ติดต่อสั่งอาหาร</h3>
                 <p class="text-brand-muted text-sm leading-relaxed">
                     โทร: <a href="tel:0942519483" class="text-brand-red font-semibold hover:underline">0942519483</a><br>
-                    Line ID: <a href="https://line.me/ti/p/~@085qhfpx" target="_blank" rel="noopener noreferrer" class="text-brand-dark font-semibold hover:underline">@085qhfpx</a>
+                    Line ID: <a href="https://line.me/ti/p/~@sukiwongsri" target="_blank" rel="noopener noreferrer" class="text-brand-dark font-semibold hover:underline">@sukiwongsri</a>
                 </p>
             </div>
         </div>
@@ -447,7 +447,7 @@
                     <a href="tel:0942519483" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-gray-300 hover:bg-brand-red hover:text-white transition-all" aria-label="โทร 0942519483" title="โทร 0942519483">
                         <i class="fa-solid fa-phone"></i>
                     </a>
-                    <a href="https://line.me/ti/p/~@085qhfpx" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-gray-300 hover:bg-[#06C755] hover:text-white transition-all" aria-label="Line" title="Line @085qhfpx">
+                    <a href="https://line.me/ti/p/~@sukiwongsri" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-gray-300 hover:bg-[#06C755] hover:text-white transition-all" aria-label="Line" title="Line @sukiwongsri">
                         <i class="fa-brands fa-line"></i>
                     </a>
                     <a href="https://www.wongnai.com/businesses?q=%E0%B8%AA%E0%B8%B8%E0%B8%81%E0%B8%B5%E0%B9%89%E0%B8%A7%E0%B8%87%E0%B8%A9%E0%B9%8C%E0%B8%A8%E0%B8%A3%E0%B8%B5" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-[#06C755]/20 text-[#4ADE80] hover:bg-[#06C755] hover:text-white text-xs font-prompt font-medium transition-all">
@@ -544,7 +544,7 @@
                         badge: 'แนะนำ ⭐',
                         dryDesc: 'จัดเต็มทั้งกุ้งตัวโต ปลาหมึกสดกรอบ และเนื้อปลา ผัดแห้งไฟแรงหอมกลิ่นกระทะ',
                         soupDesc: 'กุ้งตัวโต ปลาหมึกสดกรอบ และเนื้อปลา ในน้ำซุปรสกลมกล่อม ซดร้อนๆ คล่องคอ',
-                        dryImg: 'assets/images/Untitled-2-18.jpg',
+                        dryImg: 'https://i.postimg.cc/d1d5W0Tc/1780721378716.jpg',
                         soupImg: 'assets/images/Untitled-2-16.jpg'
                     }
                 ]
@@ -858,7 +858,7 @@
                         price: 15,
                         badge: 'ต้มสดโบราณ',
                         desc: 'ต้มจากดอกเก๊กฮวยแท้ หวานกำลังดี หอมชื่นใจ ดับกระหายคลายร้อน',
-                        img: 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=800&q=80',
+                        img: 'assets/images/Untitled-3-1.jpg',
                         toppings: [
                             { name: 'เพิ่มเฉาก๊วย', price: 10 },
                             { name: 'เพิ่มบุกบราวน์ชูการ์', price: 10 },
@@ -869,7 +869,7 @@
                         title: 'น้ำลำใย',
                         price: 15,
                         desc: 'น้ำลำใยสีทองต้มสดหอมหวาน พร้อมเนื้อลำใยเคี้ยวเพลิน',
-                        img: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=80',
+                        img: 'assets/images/Untitled-3-2.jpg',
                         toppings: [
                             { name: 'เพิ่มเนื้อลำใย', price: 10 },
                             { name: 'เพิ่มเฉาก๊วย', price: 10 },
@@ -880,7 +880,7 @@
                         title: 'น้ำกระเจี๊ยบ',
                         price: 15,
                         desc: 'ต้มจากดอกกระเจี๊ยบแดงแท้ เปรี้ยวอมหวานชุ่มคอ สดชื่นทันทีที่ดื่ม',
-                        img: 'https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=800&q=80',
+                        img: 'assets/images/Untitled-3-3.jpg',
                         toppings: [
                             { name: 'เพิ่มเฉาก๊วย', price: 10 },
                             { name: 'เพิ่มบุกบราวน์ชูการ์', price: 10 },
@@ -892,7 +892,7 @@
                         price: 25,
                         badge: 'ยอดนิยม 🔥',
                         desc: 'ชาไทยสูตรเข้มข้น หอมกลิ่นใบชาแท้ ผสมนมสดหวานมันลงตัว',
-                        img: 'https://images.unsplash.com/photo-1558857563-b371033873b8?auto=format&fit=crop&w=800&q=80',
+                        img: 'assets/images/Untitled-3-4.jpg',
                         toppings: [
                             { name: 'เพิ่มไข่มุก', price: 10 },
                             { name: 'เพิ่มเฉาก๊วย', price: 10 },
@@ -903,7 +903,7 @@
                         title: 'น้ำชาเขียว',
                         price: 25,
                         desc: 'ชาเขียวนมสดหอมละมุน รสกลมกล่อมหวานกำลังดี เย็นชื่นใจ',
-                        img: 'https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=800&q=80',
+                        img: 'assets/images/Untitled-3-5.jpg',
                         toppings: [
                             { name: 'เพิ่มไข่มุก', price: 10 },
                             { name: 'เพิ่มเฉาก๊วย', price: 10 },
@@ -914,7 +914,7 @@
                         title: 'น้ำชาดำเย็น',
                         price: 25,
                         desc: 'ชาดำเย็นชงสด หอมเข้มกลิ่นชาไทยแท้ หวานเย็นชื่นใจแก้เลี่ยนได้ดี',
-                        img: 'https://images.unsplash.com/photo-1499638673689-79a0b5115d87?auto=format&fit=crop&w=800&q=80',
+                        img: 'assets/images/Untitled-3-6.jpg',
                         toppings: [
                             { name: 'เพิ่มมะนาวสด', price: 5 },
                             { name: 'เพิ่มเฉาก๊วย', price: 10 },
@@ -925,7 +925,7 @@
                         title: 'น้ำอัดลม (เป็ปซี่/เขียว/แดง/ส้ม)',
                         price: 20,
                         desc: 'น้ำอัดลมเย็นซ่าชื่นใจ เลือกได้ทั้ง เป็ปซี่ น้ำเขียว น้ำแดง และน้ำส้ม',
-                        img: 'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=800&q=80',
+                        img: 'assets/images/Untitled-3-7.jpg',
                         toppings: [
                             { name: 'น้ำแดงโซดา/มะนาว', price: 10 },
                             { name: 'บ๊วยเค็มเพิ่มรส', price: 10 },
@@ -1139,7 +1139,7 @@
             );
         }
 
-        // ฟังก์ชันเปลี่ยนโลโก้บนหน้าโหลด (รองรับ URL/พาธรูปภาพ และตัวอักษร/อีโมจิ)
+        // ฟังก์ชันเปลี่ยนโลโก้บนหน้าโหลด (แสดงเป็นตัวภาพโลโก้ ไม่มีขอบวงกลม)
         function setLoadingLogo(source, forcedType = null) {
             if (!loadingLogoImg || !loadingLogoText) return;
 
